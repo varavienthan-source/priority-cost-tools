@@ -372,7 +372,6 @@
   <nav class="tabbar" id="tabBar">
     <button data-tab="temp" class="active">Temp Staffing</button>
     <button data-tab="perm">Permanent Placement</button>
-    <button data-tab="t2p">Temp-to-Perm</button>
   </nav>
 
   <!-- ================= TAB 1: TEMP STAFFING ================= -->
@@ -718,101 +717,10 @@
 
   </div><!-- /tab-perm -->
 
-  <!-- ================= TAB 3: TEMP-TO-PERM ================= -->
-  <div class="tabpane" id="tab-t2p">
-
-  <section class="sec pad">
-    <div class="eyebrow">Temp-to-Perm Conversion</div>
-    <div class="headline">Trial the person first. The conversion fee <b id="tpHl">shrinks every week</b> they work.</div>
-    <div class="figrow">
-      <div class="fcard">
-        <div class="k">Temp cost to conversion</div>
-        <div class="v mono" id="tpCardA">$21,938</div>
-        <div class="note" id="tpCardAn">12 weeks &times; 37.5 hrs at your bill rate</div>
-      </div>
-      <div class="fcard">
-        <div class="k">Conversion fee at that point</div>
-        <div class="v mono" id="tpCardB">$6,581</div>
-        <div class="note" id="tpCardBn">Declines with every hour worked</div>
-      </div>
-      <div class="fcard hl">
-        <div class="k">Fee reduction earned</div>
-        <div class="v mono"><span class="arrow-up">&#9650;</span><span id="tpCardC">$5,119</span></div>
-        <div class="note" id="tpCardCn">vs converting on day one</div>
-      </div>
-    </div>
-    <div class="kstrip">
-      <div class="kchip"><div class="kk">Fee fully waived at</div><div class="kv mono" id="tpKWaive">wk 28</div></div>
-      <div class="kchip"><div class="kk">Hours worked at conversion</div><div class="kv mono" id="tpKHours">450</div></div>
-      <div class="kchip"><div class="kk">Break-even vs direct hire</div><div class="kv mono" id="tpKBreak">wk 9</div></div>
-      <div class="kchip"><div class="kk">Year-1 difference</div><div class="kv sv mono" id="tpKDiff">$1,200</div></div>
-    </div>
-  </section>
-
-  <section class="sec pad">
-    <div class="chart-top">
-      <div>
-        <div class="eyebrow">Model the conversion live</div>
-        <h2>Total year-one cost by conversion week</h2>
-        <div class="sub">Each point is the full year-one cost if you convert that week: temp hours billed so far, the conversion fee at that point, then salary plus employer burden for the rest of the year. The flat line is hiring direct on day one.</div>
-      </div>
-      <div class="table-actions">
-        <select class="provSelect" aria-label="Province or territory"><option value="BC">British Columbia</option><option value="AB">Alberta</option><option value="SK">Saskatchewan</option><option value="MB">Manitoba</option><option value="ON" selected>Ontario</option><option value="QC">Quebec</option><option value="NB">New Brunswick</option><option value="NS">Nova Scotia</option><option value="PE">Prince Edward Island</option><option value="NL">Newfoundland and Labrador</option><option value="YT">Yukon</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option></select>
-      </div>
-    </div>
-
-    <div class="burden-grid" style="grid-template-columns:320px 1fr">
-      <div class="inputs">
-        <div class="in">
-          <label>Temp bill rate <small>per hour</small></label>
-          <div class="ifield"><span>$</span><input id="tpRate" type="number" step="0.25" value="48.75"></div>
-        </div>
-        <div class="in">
-          <label>Hours <small>per week</small></label>
-          <div class="ifield"><span>#</span><input id="tpHours" type="number" step="0.5" value="37.5"></div>
-        </div>
-        <div class="in">
-          <label>Convert at week</label>
-          <div class="ifield"><span>wk</span><input id="tpWeek" type="number" step="1" min="1" max="52" value="12"></div>
-        </div>
-        <div class="in">
-          <label>First-year salary <small>if hired permanently</small></label>
-          <div class="ifield"><span>$</span><input id="tpSalary" type="number" step="500" value="65000"></div>
-        </div>
-        <div class="in">
-          <label>Conversion fee at day one <small>% of salary &middot; <span class="tagw">editable default</span></small></label>
-          <div class="ifield"><input id="tpFeePct" type="number" step="0.5" value="18"><span>%</span></div>
-        </div>
-        <div class="in">
-          <label>Fee fully waived after <small>hours on assignment</small></label>
-          <div class="ifield"><span>#</span><input id="tpWaiveHours" type="number" step="20" value="1040"></div>
-        </div>
-        <div class="legend2" id="tpLegend"></div>
-      </div>
-
-      <div>
-        <div class="chart-box" style="height:380px"><canvas id="tpChart"></canvas></div>
-        <div class="verdict" style="margin-top:24px">
-          <div class="v-main">
-            <div><div class="big mono" id="tpVMain">$6,581</div><div class="lbl" id="tpVLbl">conversion fee at week 12</div></div>
-            <div class="pctpill" id="tpVPct">44% reduced</div>
-          </div>
-          <div class="v-sub">
-            <div class="vs"><div class="k">T2P route, year 1</div><div class="n mono" id="tpS1">$94,000</div></div>
-            <div class="vs"><div class="k">Direct hire, year 1</div><div class="n mono" id="tpS2">$92,800</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="hint"><span class="tagw">Unconfirmed default</span> Fee schedule: starts at the day-one % and declines linearly to $0 at the waive threshold. Adjust both to the agreed schedule for this deal.</div>
-  </section>
-
-  </div><!-- /tab-t2p -->
-
   <footer>
     <b>Priority Healthcare Staffing Solutions Inc.</b><br>
     <span id="burdenFootnote"></span><br>
-    *Cumulative figures assume the wage-inflation rate entered above applies to in-house cost while the Priority rate is held flat. Figures are illustrative and recalculate with the inputs you enter. Placement-fee tiers and conversion-fee schedules shown are editable defaults, not contracted pricing.
+    *Cumulative figures assume the wage-inflation rate entered above applies to in-house cost while the Priority rate is held flat. Figures are illustrative and recalculate with the inputs you enter. Placement-fee tiers shown are editable defaults, not contracted pricing.
   </footer>
 </div>
 
@@ -885,7 +793,7 @@ const RATE_DEFAULTS=[
 ];
 let rates = JSON.parse(JSON.stringify(RATE_DEFAULTS));
 let chartMode="12mo";
-let chart, tpChartObj;
+let chart;
 let activeTab="temp";
 
 const money  = n => "$"+Math.round(n).toLocaleString();
@@ -922,7 +830,6 @@ document.getElementById("tabBar").addEventListener("click",function(e){
   document.querySelectorAll(".tabpane").forEach(function(p){p.classList.remove("active");});
   document.getElementById("tab-"+activeTab).classList.add("active");
   if(activeTab==="temp" && chart){ chart.resize(); chart.update(); }
-  if(activeTab==="t2p"){ ensureTpChart(); renderT2P(); }
   if(activeTab==="perm"){ renderPerm(); }
 });
 
@@ -953,7 +860,7 @@ function setProvince(p){
   province=p;
   document.querySelectorAll(".provSelect").forEach(function(s){ s.value=p; });
   updateProvinceText();
-  renderBurden(); renderPerm(); renderT2P();
+  renderBurden(); renderPerm();
 }
 document.querySelectorAll(".provSelect").forEach(function(s){
   s.addEventListener("change",function(e){ setProvince(e.target.value); });
@@ -1372,111 +1279,6 @@ function renderPerm(){
   + '<div class="l2 total"><div class="nm">'+aCapMain+' total</div><div class="amt mono">'+money(aTotal)+'</div></div>';
 }
 
-/* ================= TAB 3: TEMP-TO-PERM ================= */
-["tpRate","tpHours","tpWeek","tpSalary","tpFeePct","tpWaiveHours"]
-  .forEach(function(id){document.getElementById(id).addEventListener("input",renderT2P);});
-
-function t2pCalc(){
-  const rate=num("tpRate"), hrs=num("tpHours"), wk=Math.min(52,Math.max(1,Math.round(num("tpWeek"))||1));
-  const salary=num("tpSalary"), pct=num("tpFeePct")/100, waive=Math.max(1,num("tpWaiveHours"));
-  const b=burdenPct();
-  const feeAt=function(w){ const h=hrs*w; return salary*pct*Math.max(0,1-h/waive); };
-  const tempAt=function(w){ return rate*hrs*w; };
-  const year1At=function(w){ return tempAt(w)+feeAt(w)+salary*(1+b)*(52-w)/52; };
-  const direct=salary*pct+salary*(1+b);
-  let breakEven=null;
-  for(let w=1;w<=52;w++){ if(year1At(w)<=direct){breakEven=w;break;} }
-  const waiveWeek=hrs>0?Math.ceil(waive/hrs):0;
-  return {rate,hrs,wk,salary,pct,waive,b,feeAt,tempAt,year1At,direct,breakEven,waiveWeek,
-    fee:feeAt(wk),temp:tempAt(wk),year1:year1At(wk),fullFee:salary*pct};
-}
-function ensureTpChart(){
-  if(tpChartObj||typeof Chart==="undefined")return;
-  const ctx=document.getElementById("tpChart");
-  try{
-    tpChartObj=new Chart(ctx,{
-      type:"line",
-      data:{labels:[],datasets:[
-        {label:"Temp-to-perm route",data:[],borderColor:AZURE,backgroundColor:"rgba(16,160,223,.08)",
-         fill:true,tension:.25,pointRadius:0,pointHoverRadius:4,borderWidth:2.5},
-        {label:"Direct hire on day one",data:[],borderColor:COST_DEEP,borderDash:[7,5],
-         fill:false,tension:0,pointRadius:0,pointHoverRadius:4,borderWidth:2},
-        {label:"Your conversion week",data:[],borderColor:SAVE_DEEP,backgroundColor:SAVE,
-         showLine:false,pointRadius:6,pointHoverRadius:7,pointStyle:"rectRounded"}
-      ]},
-      options:{
-        responsive:true,maintainAspectRatio:false,
-        layout:{padding:{top:16,right:12,left:4,bottom:2}},
-        interaction:{mode:"index",intersect:false},
-        animation:{duration:500,easing:"easeOutCubic"},
-        plugins:{
-          legend:{display:true,position:"bottom",labels:{usePointStyle:true,boxWidth:9,boxHeight:9,
-            font:{family:"Archivo",size:12},color:"#5e6678",padding:18}},
-          tooltip:{
-            backgroundColor:"#fff",borderColor:"#e7eaf1",borderWidth:1,padding:13,cornerRadius:9,
-            titleColor:NAVY,bodyColor:"#5e6678",titleFont:{family:"Archivo",weight:"700",size:13},
-            bodyFont:{family:"IBM Plex Mono",size:12.5},
-            callbacks:{label:function(c){return "  "+c.dataset.label+":  "+money(c.parsed.y);}}
-          }
-        },
-        scales:{
-          y:{grace:"6%",grid:{color:"#eef0f5",drawTicks:false},border:{display:false},
-             ticks:{color:"#828a9c",font:{family:"IBM Plex Mono",size:10.5},padding:10,
-               callback:function(v){return v>=1000?"$"+(v/1000).toFixed(0)+"k":"$"+v;}}},
-          x:{grid:{display:false},border:{color:"#d6dbe6"},
-             ticks:{color:"#828a9c",font:{family:"IBM Plex Mono",size:11},maxRotation:0,autoSkip:true,maxTicksLimit:14}}
-        }
-      }
-    });
-  }catch(e){}
-}
-function renderT2P(){
-  const c=t2pCalc();
-  animateNumber(document.getElementById("tpCardA"),c.temp);
-  animateNumber(document.getElementById("tpCardB"),c.fee);
-  animateNumber(document.getElementById("tpCardC"),c.fullFee-c.fee);
-  document.getElementById("tpCardAn").textContent=c.wk+" weeks × "+c.hrs+" hrs at your bill rate";
-  document.getElementById("tpCardBn").textContent="Declines with every hour worked";
-  document.getElementById("tpHl").textContent="shrinks every week";
-  document.getElementById("tpKWaive").textContent="wk "+c.waiveWeek;
-  document.getElementById("tpKHours").textContent=Math.round(c.hrs*c.wk).toLocaleString();
-  document.getElementById("tpKBreak").textContent=c.breakEven?("wk "+c.breakEven):"—";
-  const diff=c.direct-c.year1;
-  const kd=document.getElementById("tpKDiff");
-  kd.textContent=(diff>=0?"":"−")+money(Math.abs(diff));
-  kd.style.color=diff>=0?SAVE_DEEP:COST_DEEP;
-  document.getElementById("tpVMain").textContent=money(c.fee);
-  document.getElementById("tpVLbl").textContent="conversion fee at week "+c.wk;
-  const pill=document.getElementById("tpVPct");
-  const red=c.fullFee>0?(1-c.fee/c.fullFee)*100:0;
-  pill.textContent=red.toFixed(0)+"% reduced";
-  pill.style.background=red>0?SAVE:NAVY;
-  document.getElementById("tpS1").textContent=money(c.year1);
-  document.getElementById("tpS2").textContent=money(c.direct);
-  document.getElementById("tpS1").style.color=c.year1<=c.direct?SAVE_DEEP:COST_DEEP;
-  document.getElementById("tpS2").style.color=NAVY;
-  const lg=document.getElementById("tpLegend");
-  lg.innerHTML=
-    '<div class="l2"><div class="nm"><i style="background:'+COST_DEEP+'"></i>Temp billed to week '+c.wk+'</div><div class="amt mono">'+money(c.temp)+'</div></div>'
-   +'<div class="l2"><div class="nm"><i style="background:'+AZURE+'"></i>Conversion fee at week '+c.wk+'</div><div class="amt mono">'+money(c.fee)+'</div></div>'
-   +'<div class="l2"><div class="nm"><i style="background:'+NAVY+'"></i>Salary + burden, rest of year</div><div class="amt mono">'+money(c.salary*(1+c.b)*(52-c.wk)/52)+'</div></div>'
-   +'<div class="l2 total"><div class="nm">T2P route, year-1 total</div><div class="amt mono">'+money(c.year1)+'</div></div>';
-  if(tpChartObj){
-    const labels=[],t2p=[],dir=[],mark=[];
-    for(let w=1;w<=52;w++){
-      labels.push("wk "+w);
-      t2p.push(c.year1At(w));
-      dir.push(c.direct);
-      mark.push(w===c.wk?c.year1At(w):null);
-    }
-    tpChartObj.data.labels=labels;
-    tpChartObj.data.datasets[0].data=t2p;
-    tpChartObj.data.datasets[1].data=dir;
-    tpChartObj.data.datasets[2].data=mark;
-    tpChartObj.update();
-  }
-}
-
 /* ================= PDF REPORT ================= */
 function prepName(){ return document.getElementById("facName").value.trim(); }
 function repName(){ return document.getElementById("repName").value.trim(); }
@@ -1501,11 +1303,6 @@ function reportInsights(){
     }
     out.push("The placement includes a <b>"+c.guar+"-day free replacement guarantee</b>, protecting the full fee value of "+money(c.fee)+" if the hire does not work out.");
     out.push("Fee modelled at <b>"+(c.pct*100).toFixed(1)+"% of first-year salary</b> ("+money(c.salary)+"); to be confirmed in the service agreement.");
-  }else{
-    const c=t2pCalc();
-    out.push("Converting at week "+c.wk+" means a conversion fee of <b>"+money(c.fee)+"</b>, a "+((c.fullFee>0?(1-c.fee/c.fullFee)*100:0)).toFixed(0)+"% reduction earned versus converting on day one ("+money(c.fullFee)+").");
-    out.push("The fee declines with every hour worked and is <b>fully waived after "+Math.round(c.waive).toLocaleString()+" hours</b> on assignment (around week "+c.waiveWeek+" at "+c.hrs+" hrs/week).");
-    if(c.breakEven) out.push("From <b>week "+c.breakEven+"</b> onward, the temp-to-perm route costs no more over year one than hiring direct on day one, while keeping the trial period's flexibility.");
   }
   return out;
 }
@@ -1542,24 +1339,6 @@ function reportTables(){
       c.permParts.forEach(function(p){ html+='<tr><td>'+p.name+'</td><td class="mono">'+money(p.amt)+'</td></tr>'; });
       html+='<tr><td><b>Perm hire via Priority, year 1</b></td><td class="pri mono"><b>'+money(c.permAnnual)+'</b></td></tr></tbody></table></div></div>';
     }
-  }else{
-    const c=t2pCalc();
-    html+='<div class="rp-sec"><h3>Conversion basis</h3><div class="rp-table"><table><tbody>';
-    html+='<tr><td>Temp bill rate</td><td class="mono">'+money2(c.rate)+' / hr</td></tr>';
-    html+='<tr><td>Hours per week</td><td class="mono">'+c.hrs+'</td></tr>';
-    html+='<tr><td>Conversion point</td><td class="mono">week '+c.wk+' ('+Math.round(c.hrs*c.wk).toLocaleString()+' hours)</td></tr>';
-    html+='<tr><td>First-year salary</td><td class="mono">'+money(c.salary)+'</td></tr>';
-    html+='<tr><td>Day-one fee ('+(c.pct*100).toFixed(1)+'% of salary)</td><td class="mono">'+money(c.fullFee)+'</td></tr>';
-    html+='<tr><td>Fee fully waived after</td><td class="mono">'+Math.round(c.waive).toLocaleString()+' hours (≈ week '+c.waiveWeek+')</td></tr>';
-    html+='</tbody></table></div></div>';
-    if(tpChartObj){ try{ html+='<div class="rp-sec"><h3>Year-one cost by conversion week</h3><div class="rp-chart"><img src="'+tpChartObj.toBase64Image()+'" alt="Conversion chart"></div></div>'; }catch(e){} }
-    html+='<div class="rp-sec"><h3>Year-one comparison</h3><div class="rp-table"><table><tbody>';
-    html+='<tr><td>Temp billed to week '+c.wk+'</td><td class="mono">'+money(c.temp)+'</td></tr>';
-    html+='<tr><td>Conversion fee at week '+c.wk+'</td><td class="mono">'+money(c.fee)+'</td></tr>';
-    html+='<tr><td>Salary + burden, rest of year</td><td class="mono">'+money(c.salary*(1+c.b)*(52-c.wk)/52)+'</td></tr>';
-    html+='<tr><td><b>Temp-to-perm route, year 1</b></td><td class="pri mono"><b>'+money(c.year1)+'</b></td></tr>';
-    html+='<tr><td><b>Direct hire on day one, year 1</b></td><td class="cur mono"><b>'+money(c.direct)+'</b></td></tr>';
-    html+='</tbody></table></div></div>';
   }
   return html;
 }
@@ -1594,13 +1373,6 @@ function openReport(){
            rpFig("Perm via Priority, year 1",money(c.permAnnual))+
            rpFig("You keep — Year 1",money(c.tempAnnual-c.permAnnual),"",true);
     }
-  }else{
-    const c=t2pCalc();
-    eyebrow="Cost Analysis Report — Temp-to-Perm Conversion";
-    headline="Trial first. Convert at week "+c.wk+" and the fee drops to "+money(c.fee)+".";
-    figs=rpFig("Temp cost to conversion",money(c.temp))+
-         rpFig("Conversion fee at week "+c.wk,money(c.fee))+
-         rpFig("Fee reduction earned",money(c.fullFee-c.fee),"vs converting on day one",true);
   }
   document.getElementById("rpEyebrow").textContent=eyebrow;
   document.getElementById("rpHeadline").textContent=headline;
@@ -1617,7 +1389,7 @@ function openReport(){
   document.getElementById("rpFoot").innerHTML=
     '<b>Priority Healthcare Staffing Solutions Inc.</b> &middot; Prepared '+todayStr()+(rep?' by '+esc(rep):'')+'.<br>'+
     document.getElementById("burdenFootnote").innerHTML+'<br>'+
-    'Figures reflect the inputs entered during the meeting and are illustrative, not contracted pricing. Placement-fee tiers and conversion-fee schedules are confirmed in the service agreement.';
+    'Figures reflect the inputs entered during the meeting and are illustrative, not contracted pricing. Placement-fee tiers are confirmed in the service agreement.';
   document.body.classList.add("report-open");
   window.scrollTo(0,0);
 }
@@ -1766,7 +1538,6 @@ refreshRates(false);
 updateProvinceText();
 renderBurden();
 renderPerm();
-renderT2P();
 </script>
 </body>
 </html>
