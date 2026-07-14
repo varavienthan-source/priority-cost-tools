@@ -1,0 +1,58 @@
+{
+  "rates_monthly": {
+    "cur": 52000,
+    "pri": 46000,
+    "save": 6000
+  },
+  "rates_annual": {
+    "cur": 624000,
+    "pri": 552000,
+    "save": 72000
+  },
+  "project_5y": [
+    {
+      "y": 1,
+      "cur": 624000.0,
+      "pri": 552000,
+      "save": 72000.0,
+      "cumSave": 72000.0
+    },
+    {
+      "y": 2,
+      "cur": 642720.0,
+      "pri": 552000,
+      "save": 90720.0,
+      "cumSave": 162720.0
+    },
+    {
+      "y": 3,
+      "cur": 662001.6,
+      "pri": 552000,
+      "save": 110001.6,
+      "cumSave": 272721.6
+    },
+    {
+      "y": 4,
+      "cur": 681861.648,
+      "pri": 552000,
+      "save": 129861.648,
+      "cumSave": 402583.248
+    },
+    {
+      "y": 5,
+      "cur": 702317.49744,
+      "pri": 552000,
+      "save": 150317.49744,
+      "cumSave": 552900.74544
+    }
+  ],
+  "one_one_ON": {
+    "burden_pct": 0.2128,
+    "wage": 35,
+    "loaded": 42.448,
+    "priority_rate": 30,
+    "saved_per_hr": 12.448,
+    "saved_per_year_200h": 29875.2
+  },
+  "source": "pre-refactor defaults from index.html monolith 2026-07-14"
+}
