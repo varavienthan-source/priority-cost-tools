@@ -168,6 +168,21 @@
   .ifield input:focus,.ifield select:focus{outline:none}
   .ifield:focus-within{border-color:var(--azure);box-shadow:0 0 0 3px rgba(16,160,223,.13)}
 
+  /* OT + Advanced options */
+  .check-label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--navy);text-transform:none;letter-spacing:0;cursor:pointer;user-select:none}
+  .check-label input[type="checkbox"]{width:16px;height:16px;accent-color:var(--azure);cursor:pointer;flex:none}
+  .ot-block{gap:10px}
+  .ot-mult{max-width:120px}
+  .ot-mult input{font-size:16px}
+  .adv-opts{border:1px solid var(--line);border-radius:var(--r-sm);background:#fafbfd;padding:0}
+  .adv-opts summary{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;padding:10px 14px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+  .adv-opts summary::-webkit-details-marker{display:none}
+  .adv-opts summary::before{content:"▸";font-size:10px;color:var(--faint);transition:transform .15s}
+  .adv-opts[open] summary::before{transform:rotate(90deg)}
+  .adv-opts[open] summary{border-bottom:1px solid var(--line);color:var(--navy)}
+  .adv-opts .in{padding:12px 14px 14px}
+  .tax-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+
   .legend2{margin-top:6px;border:1px solid var(--line);border-radius:var(--r-md);padding:6px 16px;background:#fcfdfe}
   .legend2 .l2{display:flex;align-items:center;justify-content:space-between;padding:11px 0;font-size:14.5px;border-bottom:1px solid var(--line)}
   .legend2 .l2:last-child{border-bottom:0}
