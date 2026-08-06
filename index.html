@@ -80,9 +80,9 @@
         <div class="sub">The gap between the bars is your cumulative saving with Priority — same staffing hours, same coverage, lower spend. The green figure above each pair shows total savings realized to that point.</div>
       </div>
       <div class="seg" id="seg">
-        <button data-mode="12mo" class="active">12 months</button>
-        <button data-mode="3yr">3 years</button>
-        <button data-mode="5yr">5 years</button>
+        <button data-mode="12mo" class="active" aria-pressed="true">12 months</button>
+        <button data-mode="3yr" aria-pressed="false">3 years</button>
+        <button data-mode="5yr" aria-pressed="false">5 years</button>
       </div>
     </div>
 
@@ -175,6 +175,18 @@
         <div class="in">
           <label>1:1 hours <small>per month</small></label>
           <div class="ifield"><span>#</span><input id="bHours" type="number" step="1" value="200"></div>
+        </div>
+        <div class="in">
+          <label>Overtime burden <small>OT paid at 1.5&times;, statutory burden applies</small></label>
+          <div class="seg" id="otSeg" role="group" aria-label="Include overtime burden">
+            <button data-ot="off" class="active" aria-pressed="true">Off</button>
+            <button data-ot="on" aria-pressed="false">On</button>
+          </div>
+        </div>
+        <div class="in" id="otHoursWrap" style="display:none">
+          <label>Overtime hours <small>per month, part of the 1:1 hours above</small></label>
+          <div class="ifield"><span>#</span><input id="bOtHours" type="number" step="1" min="0" value="40"></div>
+          <div class="otnote" id="otMoNote"></div>
         </div>
         <div class="legend2" id="burdenLegend"></div>
       </div>
@@ -281,8 +293,8 @@
       </div>
       <div class="table-actions">
         <div class="seg" id="pmBaseSeg">
-          <button data-base="inhouse" class="active">vs in-house hiring</button>
-          <button data-base="temp">vs staying on temps</button>
+          <button data-base="inhouse" class="active" aria-pressed="true">vs in-house hiring</button>
+          <button data-base="temp" aria-pressed="false">vs staying on temps</button>
         </div>
         <select class="provSelect" aria-label="Province or territory"><option value="BC">British Columbia</option><option value="AB">Alberta</option><option value="SK">Saskatchewan</option><option value="MB">Manitoba</option><option value="ON" selected>Ontario</option><option value="QC">Quebec</option><option value="NB">New Brunswick</option><option value="NS">Nova Scotia</option><option value="PE">Prince Edward Island</option><option value="NL">Newfoundland and Labrador</option><option value="YT">Yukon</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option></select>
       </div>

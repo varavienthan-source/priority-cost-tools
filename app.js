@@ -37,6 +37,14 @@ const PROV_META={
 };
 let province="ON";
 function burdenPct(){ return BURDEN_SETS[province].reduce(function(s,b){return s+b.pct;},0); }
+function otPremium(){
+  if(!otEnabled) return null;
+  const wage=num("bWage"), hours=num("bHours");
+  const otHours=Math.min(Math.max(num("bOtHours"),0),hours);
+  if(hours<=0||otHours<=0) return null;
+  const premiumMo=otHours*wage*0.5*(1+burdenPct());
+  return {otHours:otHours,premiumMo:premiumMo,perHr:premiumMo/hours};
+}
 
 const RATE_DEFAULTS=[
   {role:"PSW 1:1", current:35,  proposed:30,  hours:200},
@@ -48,6 +56,7 @@ let rates = JSON.parse(JSON.stringify(RATE_DEFAULTS));
 let chartMode="12mo";
 let chart;
 let activeTab="temp";
+let otEnabled=false;
 
 const money  = n => "$"+Math.round(n).toLocaleString();
 const money2 = n => "$"+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -160,7 +169,7 @@ function updateProvinceText(){
   if(fn){
     fn.innerHTML="Statutory employer burden applied to in-house wages ("+m.label+"): "
       +parts.map(function(p){return p.name+" "+(p.pct*100).toFixed(2)+"%";}).join(" &middot; ")
-      +". "+m.note+" Workers' compensation is class- and experience-rated and payroll-tax thresholds vary &mdash; confirm your facility's actual rates. Stat pay 5.00% is a working default.";
+      +". "+m.note+" Workers' compensation is class- and experience-rated and payroll-tax thresholds vary &mdash; confirm your facility's actual rates. Stat pay 5.00% is a working default. The overtime option applies 1.5&times; to the OT hours entered &mdash; use the hours you actually pay at overtime, since provincial thresholds differ (e.g. Ontario after 44 hrs/week; Alberta after 8 hrs/day or 44 hrs/week).";
   }
 }
 
@@ -396,6 +405,10 @@ function renderBurden(){
   const wage =num("bWage"), rate=num("bRate"), hours=num("bHours");
   const parts=[{name:"Base wage",amt:wage,color:NAVY}]
     .concat(BURDEN_SETS[province].map(function(b){return {name:b.name,amt:wage*b.pct,color:b.color};}));
+  const ot=otPremium();
+  if(ot) parts.push({name:"Overtime premium ("+ot.otHours+" hrs at 1.5×)",amt:ot.perHr,color:COST_DEEP});
+  const otNote=document.getElementById("otMoNote");
+  if(otNote) otNote.textContent = ot ? "≈ "+money(ot.premiumMo)+" extra per month in OT premium, burden included" : "";
   const loaded=parts.reduce(function(s,p){return s+p.amt;},0);
   const maxV=Math.max(loaded,rate)||1;
   document.getElementById("inTot").textContent=money2(loaded);
@@ -426,8 +439,9 @@ function renderBurden(){
 }
 document.getElementById("seg").addEventListener("click",function(e){
   if(e.target.tagName!=="BUTTON")return;
-  document.querySelectorAll("#seg button").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll("#seg button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
   e.target.classList.add("active");
+  e.target.setAttribute("aria-pressed","true");
   chartMode=e.target.dataset.mode;
   updateChart();
 });
@@ -444,7 +458,16 @@ document.getElementById("inflation").addEventListener("input",function(){updateC
   document.getElementById("k3yr").textContent=fmtK(p5[2].cumSave);
   document.getElementById("k5yr").textContent=fmtK(p5[4].cumSave);
 });
-["bWage","bRate","bHours"].forEach(function(id){document.getElementById(id).addEventListener("input",renderBurden);});
+["bWage","bRate","bHours","bOtHours"].forEach(function(id){document.getElementById(id).addEventListener("input",renderBurden);});
+document.getElementById("otSeg").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  document.querySelectorAll("#otSeg button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
+  e.target.classList.add("active");
+  e.target.setAttribute("aria-pressed","true");
+  otEnabled=e.target.dataset.ot==="on";
+  document.getElementById("otHoursWrap").style.display = otEnabled ? "" : "none";
+  renderBurden();
+});
 
 /* ================= TAB 2: PERMANENT PLACEMENT ================= */
 const ROLE_DEFAULTS={
@@ -462,8 +485,9 @@ document.getElementById("pmRole").addEventListener("change",function(e){
 });
 document.getElementById("pmBaseSeg").addEventListener("click",function(e){
   if(e.target.tagName!=="BUTTON")return;
-  document.querySelectorAll("#pmBaseSeg button").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll("#pmBaseSeg button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
   e.target.classList.add("active");
+  e.target.setAttribute("aria-pressed","true");
   pmBase=e.target.dataset.base;
   document.getElementById("pmInhouseInputs").style.display = pmBase==="inhouse" ? "" : "none";
   document.getElementById("pmTempInputs").style.display   = pmBase==="temp" ? "" : "none";
@@ -575,8 +599,8 @@ function reportInsights(){
     const t=rateTotals(), p5=projectYears(5), pct=t.cur>0?t.save/t.cur*100:0;
     out.push("At the staffing mix reviewed, Priority lowers annual agency spend by <b>"+money(t.save*12)+"</b> ("+pct.toFixed(1)+"% reduction, "+money(t.save)+" per month).");
     out.push("With Priority's rate held for the term while in-house costs rise "+(inflation()*100).toFixed(1)+"% per year, cumulative savings reach <b>"+money(p5[2].cumSave)+"</b> by year 3 and <b>"+money(p5[4].cumSave)+"</b> by year 5.");
-    const wage=num("bWage"), rate=num("bRate"), loaded=wage*(1+burdenPct());
-    if(loaded>rate) out.push("For 1:1 coverage, Priority's all-in rate of "+money2(rate)+" runs <b>"+money2(loaded-rate)+" per hour below</b> your true loaded in-house cost of "+money2(loaded)+" ("+PROV_META[province].label+" statutory burden included).");
+    const wage=num("bWage"), rate=num("bRate"), ot=otPremium(), loaded=wage*(1+burdenPct())+(ot?ot.perHr:0);
+    if(loaded>rate) out.push("For 1:1 coverage, Priority's all-in rate of "+money2(rate)+" runs <b>"+money2(loaded-rate)+" per hour below</b> your true loaded in-house cost of "+money2(loaded)+" ("+PROV_META[province].label+" statutory burden"+(ot?" and "+ot.otHours+" monthly overtime hours at 1.5×":"")+" included).");
   }else if(activeTab==="perm"){
     const c=permCalc();
     if(pmBase==="inhouse"){
@@ -758,6 +782,8 @@ async function exportImage(kind){
     const wage=num("bWage"), rate=num("bRate"), hours=num("bHours");
     const parts=[{name:"Base wage",amt:wage,color:NAVY}]
       .concat(BURDEN_SETS[province].map(function(b){return {name:b.name,amt:wage*b.pct,color:b.color};}));
+    const ot=otPremium();
+    if(ot) parts.push({name:"Overtime premium",amt:ot.perHr,color:COST_DEEP});
     const loaded=parts.reduce(function(s2,p){return s2+p.amt;},0);
     const perHr=loaded-rate;
     x.fillStyle="#0a85bd"; x.font="700 12px Archivo";
@@ -767,7 +793,7 @@ async function exportImage(kind){
     x.fillText((perHr>=0?"":"−")+money2(Math.abs(perHr)),52,292);
     x.fillStyle="#5e6678"; x.font="500 18px Archivo";
     x.fillText("Your loaded cost "+money2(loaded)+" vs Priority all-in "+money2(rate),56,332);
-    x.fillText((loaded>0?Math.abs(perHr)/loaded*100:0).toFixed(0)+"% "+(perHr>=0?"cheaper":"more")+", "+PROV_META[province].label+" statutory burden included",56,360);
+    x.fillText((loaded>0?Math.abs(perHr)/loaded*100:0).toFixed(0)+"% "+(perHr>=0?"cheaper":"more")+", "+PROV_META[province].label+" statutory burden"+(ot?" + "+ot.otHours+" OT hrs/mo at 1.5×":"")+" included",56,360);
     // stacked bar chart
     x.fillStyle="#828a9c"; x.font="600 11.5px Archivo"; x.fillText("TRUE HOURLY COST — SIDE BY SIDE",chartX,162);
     const maxV2=Math.max(loaded,rate)||1, bw2=96;
@@ -792,10 +818,10 @@ async function exportImage(kind){
     x.fillText("Your staff",b1x+bw2/2,chartBase+22);
     x.fillText("Priority 1:1",b2x+bw2/2,chartBase+22);
     x.fillStyle="#828a9c"; x.font="500 11px Archivo";
-    x.fillText("wage + employer burden",b1x+bw2/2,chartBase+40);
+    x.fillText("wage + employer burden"+(ot?" + OT premium":""),b1x+bw2/2,chartBase+40);
     x.fillText("all-in, no burden",b2x+bw2/2,chartBase+40);
     x.textAlign="left";
-    chip(56,492,340,"Your wage + burden /hr",money2(loaded),COST_DEEP);
+    chip(56,492,340,"Your wage + burden"+(ot?" + OT":"")+" /hr",money2(loaded),COST_DEEP);
     chip(56+356,492,340,"Priority 1:1 all-in /hr",money2(rate),"#0a85bd");
     chip(56+712,492,340,"Saved per year, "+hours+" hrs/mo",money(perHr*hours*12),SAVE_DEEP);
   }

@@ -54,5 +54,13 @@
     "saved_per_hr": 12.448,
     "saved_per_year_200h": 29875.2
   },
+  "one_one_ON_ot40": {
+    "ot_hours": 40,
+    "wage": 35,
+    "ot_premium_monthly": 848.96,
+    "loaded_with_ot": 46.6928,
+    "saved_per_hr": 16.6928,
+    "saved_per_year_200h": 40062.72
+  },
   "source": "pre-refactor defaults from index.html monolith 2026-07-14"
 }
