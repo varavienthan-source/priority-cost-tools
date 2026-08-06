@@ -176,6 +176,17 @@
           <label>1:1 hours <small>per month</small></label>
           <div class="ifield"><span>#</span><input id="bHours" type="number" step="1" value="200"></div>
         </div>
+        <div class="in">
+          <label>Overtime burden <small>OT paid at 1.5&times;, statutory burden applies</small></label>
+          <div class="seg" id="otSeg" role="group" aria-label="Include overtime burden">
+            <button data-ot="off" class="active">Off</button>
+            <button data-ot="on">On</button>
+          </div>
+        </div>
+        <div class="in" id="otHoursWrap" style="display:none">
+          <label>Overtime hours <small>per month, part of the 1:1 hours above</small></label>
+          <div class="ifield"><span>#</span><input id="bOtHours" type="number" step="1" min="0" value="0"></div>
+        </div>
         <div class="legend2" id="burdenLegend"></div>
       </div>
 

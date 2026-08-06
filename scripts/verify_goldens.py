@@ -49,6 +49,11 @@ def recompute():
     wage, rate, hours = 35.0, 30.0, 200.0
     loaded = wage * (1 + on_pct)
     per_hr = loaded - rate
+
+    # Overtime toggle ON: 40 OT hours (subset of the 200), 1.5x pay, burden applies to OT pay
+    ot_hours = 40.0
+    ot_premium_mo = ot_hours * wage * 0.5 * (1 + on_pct)
+    loaded_ot = loaded + ot_premium_mo / hours
     return {
         "rates_monthly": {"cur": cur, "pri": pri, "save": save},
         "rates_annual": {"cur": cur * 12, "pri": pri * 12, "save": save * 12},
@@ -58,6 +63,13 @@ def recompute():
             "loaded": loaded,
             "saved_per_hr": per_hr,
             "saved_per_year_200h": per_hr * hours * 12,
+        },
+        "one_one_ON_ot40": {
+            "ot_hours": ot_hours,
+            "ot_premium_monthly": ot_premium_mo,
+            "loaded_with_ot": loaded_ot,
+            "saved_per_hr": loaded_ot - rate,
+            "saved_per_year_200h": (loaded_ot - rate) * hours * 12,
         },
     }
 
@@ -107,6 +119,11 @@ def main() -> None:
     for k in ("burden_pct", "loaded", "saved_per_hr", "saved_per_year_200h"):
         if not near(got["one_one_ON"][k], gold["one_one_ON"][k], tol=0.02 if "pct" in k or "hr" in k else 1.0):
             errs.append(f"one_one_ON.{k}: got {got['one_one_ON'][k]} expected {gold['one_one_ON'][k]}")
+
+    for k in ("ot_premium_monthly", "loaded_with_ot", "saved_per_hr", "saved_per_year_200h"):
+        tol = 0.02 if k in ("loaded_with_ot", "saved_per_hr") else 1.0
+        if not near(got["one_one_ON_ot40"][k], gold["one_one_ON_ot40"][k], tol=tol):
+            errs.append(f"one_one_ON_ot40.{k}: got {got['one_one_ON_ot40'][k]} expected {gold['one_one_ON_ot40'][k]}")
 
     # layout only enforced if modular refactor expected
     layout_errs = check_layout()

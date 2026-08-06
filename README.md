@@ -36,7 +36,7 @@ Or open `index.html` directly in a browser (Chart.js loads from CDN — needs ne
 python3 scripts/verify_goldens.py
 ```
 
-Expects default mix: monthly save **$6,000**, year-1 annual save **$72,000**, 5-year cumulative ≈ **$552,901**, ON 1:1 loaded wage ≈ **$42.45/hr**.
+Expects default mix: monthly save **$6,000**, year-1 annual save **$72,000**, 5-year cumulative ≈ **$552,901**, ON 1:1 loaded wage ≈ **$42.45/hr**. With the 1:1 overtime toggle on (40 OT hrs/mo of the 200, paid at 1.5× with statutory burden), ON loaded cost ≈ **$46.69/hr**.
 
 ## Brand
 

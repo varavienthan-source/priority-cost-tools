@@ -311,7 +311,7 @@
     @page{size:A4;margin:13mm}
     html,body{background:#fff !important;padding:0 !important;overflow:visible !important}
     .wrap{box-shadow:none !important;border:0 !important;border-radius:0 !important;max-width:100% !important}
-    .toolbar,.table-actions,.addrow,.rmbtn,.protect,.tabbar,#prepEdit,.exportbtn{display:none !important}
+    .toolbar,.table-actions,.addrow,.rmbtn,.protect,.tabbar,#prepEdit,.exportbtn,#otSeg{display:none !important}
     .sec{padding-top:26px !important;padding-bottom:26px !important;break-inside:avoid}
     .sec.pad,.pad{padding-left:0 !important;padding-right:0 !important}
     header,footer{padding-left:0 !important;padding-right:0 !important}
