@@ -169,7 +169,7 @@ function updateProvinceText(){
   if(fn){
     fn.innerHTML="Statutory employer burden applied to in-house wages ("+m.label+"): "
       +parts.map(function(p){return p.name+" "+(p.pct*100).toFixed(2)+"%";}).join(" &middot; ")
-      +". "+m.note+" Workers' compensation is class- and experience-rated and payroll-tax thresholds vary &mdash; confirm your facility's actual rates. Stat pay 5.00% is a working default.";
+      +". "+m.note+" Workers' compensation is class- and experience-rated and payroll-tax thresholds vary &mdash; confirm your facility's actual rates. Stat pay 5.00% is a working default. The overtime option applies 1.5&times; to the OT hours entered &mdash; use the hours you actually pay at overtime, since provincial thresholds differ (e.g. Ontario after 44 hrs/week; Alberta after 8 hrs/day or 44 hrs/week).";
   }
 }
 
@@ -406,7 +406,9 @@ function renderBurden(){
   const parts=[{name:"Base wage",amt:wage,color:NAVY}]
     .concat(BURDEN_SETS[province].map(function(b){return {name:b.name,amt:wage*b.pct,color:b.color};}));
   const ot=otPremium();
-  if(ot) parts.push({name:"Overtime premium ("+ot.otHours+" OT hrs at 1.5×, burden incl.)",amt:ot.perHr,color:COST_DEEP});
+  if(ot) parts.push({name:"Overtime premium ("+ot.otHours+" hrs at 1.5×)",amt:ot.perHr,color:COST_DEEP});
+  const otNote=document.getElementById("otMoNote");
+  if(otNote) otNote.textContent = ot ? "≈ "+money(ot.premiumMo)+" extra per month in OT premium, burden included" : "";
   const loaded=parts.reduce(function(s,p){return s+p.amt;},0);
   const maxV=Math.max(loaded,rate)||1;
   document.getElementById("inTot").textContent=money2(loaded);
@@ -437,8 +439,9 @@ function renderBurden(){
 }
 document.getElementById("seg").addEventListener("click",function(e){
   if(e.target.tagName!=="BUTTON")return;
-  document.querySelectorAll("#seg button").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll("#seg button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
   e.target.classList.add("active");
+  e.target.setAttribute("aria-pressed","true");
   chartMode=e.target.dataset.mode;
   updateChart();
 });
@@ -458,8 +461,9 @@ document.getElementById("inflation").addEventListener("input",function(){updateC
 ["bWage","bRate","bHours","bOtHours"].forEach(function(id){document.getElementById(id).addEventListener("input",renderBurden);});
 document.getElementById("otSeg").addEventListener("click",function(e){
   if(e.target.tagName!=="BUTTON")return;
-  document.querySelectorAll("#otSeg button").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll("#otSeg button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
   e.target.classList.add("active");
+  e.target.setAttribute("aria-pressed","true");
   otEnabled=e.target.dataset.ot==="on";
   document.getElementById("otHoursWrap").style.display = otEnabled ? "" : "none";
   renderBurden();
@@ -481,8 +485,9 @@ document.getElementById("pmRole").addEventListener("change",function(e){
 });
 document.getElementById("pmBaseSeg").addEventListener("click",function(e){
   if(e.target.tagName!=="BUTTON")return;
-  document.querySelectorAll("#pmBaseSeg button").forEach(function(b){b.classList.remove("active");});
+  document.querySelectorAll("#pmBaseSeg button").forEach(function(b){b.classList.remove("active");b.setAttribute("aria-pressed","false");});
   e.target.classList.add("active");
+  e.target.setAttribute("aria-pressed","true");
   pmBase=e.target.dataset.base;
   document.getElementById("pmInhouseInputs").style.display = pmBase==="inhouse" ? "" : "none";
   document.getElementById("pmTempInputs").style.display   = pmBase==="temp" ? "" : "none";
