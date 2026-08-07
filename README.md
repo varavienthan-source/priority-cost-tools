@@ -1,4 +1,4 @@
-# Priority Cost Tools
+# Priority Cost Tools 
 
 Client-facing **cost-analysis hub** for Priority Healthcare Staffing Solutions meetings:
 
